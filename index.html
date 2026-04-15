@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rollerzone Noticias — Clasificaciones</title>
+
+  <!-- Google Fonts: Barlow Condensed (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- html2canvas for PNG export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <span class="logo-icon">⚡</span>
+        <div>
+          <span class="logo-brand">ROLLERZONE</span>
+          <span class="logo-sub">NOTICIAS</span>
+        </div>
+      </div>
+      <p class="header-tagline">Generador de Clasificaciones para Redes Sociales</p>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       MAIN LAYOUT
+  ══════════════════════════════════════ -->
+  <main class="main-grid">
+
+    <!-- ── LEFT PANEL: Controls ── -->
+    <section class="panel panel-controls">
+
+      <!-- Step 1: Load JSON -->
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-num">01</span>
+          <span>CARGAR PARTICIPANTES</span>
+        </div>
+        <textarea
+          id="jsonInput"
+          class="json-textarea"
+          rows="8"
+          placeholder='Pega aquí el JSON de participantes...'
+          spellcheck="false"
+        ></textarea>
+        <div class="btn-row">
+          <button id="btnLoadDemo" class="btn btn-secondary">Cargar demo</button>
+          <button id="btnParseJSON" class="btn btn-primary">Procesar JSON</button>
+        </div>
+        <div id="loadStatus" class="status-msg"></div>
+      </div>
+
+      <!-- Step 2: Select category -->
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-num">02</span>
+          <span>CATEGORÍA</span>
+        </div>
+        <select id="selectCategory" class="select-input" disabled>
+          <option value="">— Selecciona categoría —</option>
+        </select>
+      </div>
+
+      <!-- Step 3: Enter ranking -->
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-num">03</span>
+          <span>CLASIFICACIÓN (dorsal o nombre)</span>
+        </div>
+
+        <div class="ranking-fields">
+          <!-- Position 1 -->
+          <div class="rank-field">
+            <span class="rank-medal">🥇</span>
+            <div class="rank-input-wrap">
+              <input type="text" id="pos1" class="rank-input" placeholder="Dorsal o nombre..." disabled />
+              <div class="rank-preview" id="preview1"></div>
+            </div>
+          </div>
+          <!-- Position 2 -->
+          <div class="rank-field">
+            <span class="rank-medal">🥈</span>
+            <div class="rank-input-wrap">
+              <input type="text" id="pos2" class="rank-input" placeholder="Dorsal o nombre..." disabled />
+              <div class="rank-preview" id="preview2"></div>
+            </div>
+          </div>
+          <!-- Position 3 -->
+          <div class="rank-field">
+            <span class="rank-medal">🥉</span>
+            <div class="rank-input-wrap">
+              <input type="text" id="pos3" class="rank-input" placeholder="Dorsal o nombre..." disabled />
+              <div class="rank-preview" id="preview3"></div>
+            </div>
+          </div>
+          <!-- Position 4 -->
+          <div class="rank-field">
+            <span class="rank-medal rank-num-medal">4º</span>
+            <div class="rank-input-wrap">
+              <input type="text" id="pos4" class="rank-input" placeholder="Dorsal o nombre..." disabled />
+              <div class="rank-preview" id="preview4"></div>
+            </div>
+          </div>
+          <!-- Position 5 -->
+          <div class="rank-field">
+            <span class="rank-medal rank-num-medal">5º</span>
+            <div class="rank-input-wrap">
+              <input type="text" id="pos5" class="rank-input" placeholder="Dorsal o nombre..." disabled />
+              <div class="rank-preview" id="preview5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Event name (optional) -->
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-num">04</span>
+          <span>EVENTO (opcional)</span>
+        </div>
+        <input
+          type="text"
+          id="eventName"
+          class="select-input"
+          placeholder="Arena Geisingen International 2026"
+          value="Arena Geisingen International 2026"
+        />
+      </div>
+
+      <!-- Actions -->
+      <div class="action-row">
+        <button id="btnGenerate" class="btn btn-accent" disabled>
+          ⚡ Generar clasificación
+        </button>
+        <button id="btnDownload" class="btn btn-primary" style="display:none;">
+          ↓ Descargar PNG
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ── RIGHT PANEL: Preview ── -->
+    <section class="panel panel-preview">
+      <div class="preview-label">VISTA PREVIA</div>
+
+      <!-- The card that will be exported -->
+      <div id="cardWrapper" class="card-wrapper">
+        <div id="rankingCard" class="ranking-card">
+
+          <!-- Card header -->
+          <div class="card-header">
+            <div class="card-brand">
+              <span class="card-brand-icon">⚡</span>
+              <span class="card-brand-name">ROLLERZONE</span>
+            </div>
+            <div class="card-event" id="cardEvent">Arena Geisingen International 2026</div>
+          </div>
+
+          <!-- Category title -->
+          <div class="card-title-wrap">
+            <div class="card-title-eyebrow">CLASIFICACIÓN FINAL</div>
+            <div class="card-title" id="cardCategory">TOP 5 — CATEGORÍA</div>
+          </div>
+
+          <!-- Ranking rows -->
+          <div class="card-ranking" id="cardRanking">
+            <!-- Placeholder rows shown before generating -->
+            <div class="card-row placeholder-row">
+              <span class="cr-pos">🥇</span>
+              <span class="cr-info"><span class="cr-name">—</span></span>
+            </div>
+            <div class="card-row placeholder-row">
+              <span class="cr-pos">🥈</span>
+              <span class="cr-info"><span class="cr-name">—</span></span>
+            </div>
+            <div class="card-row placeholder-row">
+              <span class="cr-pos">🥉</span>
+              <span class="cr-info"><span class="cr-name">—</span></span>
+            </div>
+            <div class="card-row placeholder-row cr-dim">
+              <span class="cr-pos cr-num">4º</span>
+              <span class="cr-info"><span class="cr-name">—</span></span>
+            </div>
+            <div class="card-row placeholder-row cr-dim">
+              <span class="cr-pos cr-num">5º</span>
+              <span class="cr-info"><span class="cr-name">—</span></span>
+            </div>
+          </div>
+
+          <!-- Card footer -->
+          <div class="card-footer">
+            <span class="card-footer-url">rollerzonenoticaas.com</span>
+            <span class="card-footer-tag">#Patinaje #InlineSkating</span>
+          </div>
+
+          <!-- Decorative elements -->
+          <div class="deco-stripe deco-stripe-1"></div>
+          <div class="deco-stripe deco-stripe-2"></div>
+          <div class="deco-circle deco-circle-1"></div>
+          <div class="deco-circle deco-circle-2"></div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
